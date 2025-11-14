@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: rigtech_app
+    ports:
+      - "9000:3000"
+    environment:
+      - MONGO_URI=mongodb://rigtech_mongo:27017/rigtech_db
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: always
+
+  mongo:
+    image: mongo:latest
+    container_name: rigtech_mongo
+    restart: always
+    ports:
+      - "27019:27017"
+    volumes:
+      - rigtech_mongo_data:/data/db
+
+volumes:
+  rigtech_mongo_data:

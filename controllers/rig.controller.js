@@ -52,7 +52,7 @@ const updateRig = async (req, res) => {
 const deleteRig = async (req, res) => {
   try {
     const { id } = req.params;
-    const rig = await Ig.findByIdAndDelete(id);
+    const rig = await Rig.findByIdAndDelete(id);
 
     if (!rig) {
       return res.status(404).json({ message: "Rig not found" });
